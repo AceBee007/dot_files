@@ -1,4 +1,4 @@
-# Homebrew で入れたツール。HOMEBREW_PREFIX は mac/path.zsh の brew shellenv が設定する
+# Homebrew で入れたツール。HOMEBREW_PREFIX は mac/env.zsh の brew shellenv が設定する
 if [[ -n $HOMEBREW_PREFIX ]]; then
   # nvm(~/.nvm に直接入れた nvm は common/tools.zsh が読む)
   [ -s "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ] && . "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"

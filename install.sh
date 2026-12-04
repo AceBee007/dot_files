@@ -67,7 +67,8 @@ hook() {
   if [ -L "$file" ]; then
     warn "$file はシンボリックリンクなので触っていない。マシン専用の実ファイルに置き換えてから、もう一度実行する"
   elif [ ! -e "$file" ]; then
-    printf '%s\n' "$line" > "$file"
+    # 新しく作るファイルは本人だけが読めるようにする(トークンなどを書く場所になるため)
+    ( umask 077; printf '%s\n' "$line" > "$file" )
   elif ! grep -qxF -- "$line" "$file"; then
     cp -p "$file" "$file.dot_files.tmp"   # 権限を引き継ぐ
     { printf '%s\n' "$line"; cat "$file"; } > "$file.dot_files.tmp"
@@ -75,6 +76,7 @@ hook() {
   fi
 }
 
+hook "$HOME/.zshenv"    'source ~/.dot_files/zsh/env.zsh'
 hook "$HOME/.zshrc"     'source ~/.dot_files/zsh/rc.zsh'
 hook "$HOME/.vimrc"     'source ~/.dot_files/vim/vimrc'
 hook "$HOME/.tmux.conf" 'source-file ~/.dot_files/tmux/tmux.conf'
@@ -82,7 +84,7 @@ hook "$HOME/.gitconfig" '[include] path = ~/.dot_files/git/config'
 
 # --- 4. Ubuntu だけの下準備 ---------------------------------------------------
 if [ "$OS" = ubuntu ]; then
-  # zsh/common/options.zsh が LANG=en_US.UTF-8 を使う
+  # zsh/common/env.zsh が LANG=en_US.UTF-8 を使う
   if ! locale -a 2>/dev/null | grep -qiE '^en_US\.utf-?8$'; then
     { [ "$SUDO" != none ] && $SUDO locale-gen en_US.UTF-8 >/dev/null; } ||
       warn "en_US.UTF-8 のロケールを作れなかった"

@@ -1,12 +1,9 @@
-# 入口。~/.zshrc の先頭から `source ~/.dot_files/zsh/rc.zsh` で読む。
+# 入口(対話シェル用)。~/.zshrc の先頭から `source ~/.dot_files/zsh/rc.zsh` で読む。
 # 同じ名前のファイルを「共通 → OS 別」の順に読む。
 
-DOT=${${(%):-%x}:A:h:h}   # このファイルの 2 つ上 = リポジトリのルート
-
-case $OSTYPE in
-  darwin*) DOT_OS=mac ;;
-  linux*)  DOT_OS=ubuntu ;;  # shortcut: Linux はすべて ubuntu 扱い。別ディストリが増えたら /etc/os-release を読む
-esac
+# DOT と DOT_OS を決め、env.zsh の設定を読む。~/.zshenv でも読んでいるが、ログインシェルでは
+# その後に OS の起動ファイル(macOS の /etc/zprofile など)が PATH を並べ替えるので、ここで読み直す
+source ${${(%):-%x}:A:h}/env.zsh
 
 # 並びは読み込み順。
 # path は tools より前(ツールがあるかどうかの確認が PATH に依存する)。

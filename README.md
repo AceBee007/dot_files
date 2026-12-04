@@ -16,7 +16,7 @@ git clone git@github.com:AceBee007/dot_files.git ~/.dot_files && ~/.dot_files/in
 
 1. `~/.dot_files` がこのリポジトリを指すようにする。別の場所に clone した場合は、シンボリックリンクを作成する。
 2. `packages/` のパッケージをインストールする。macOS は Homebrew、Ubuntu は apt を使用する。インストールできない場合は、警告を表示して処理を続ける。
-3. マシン専用のファイルの先頭に、このリポジトリを読み込む 1 行を追加する。既存の内容は削除しない。
+3. マシン専用のファイルの先頭に、このリポジトリを読み込む 1 行を追加する。既存の内容は削除しない。ファイルが無い場合は、本人だけが読める権限で新しく作成する。
 4. Ubuntu の場合は、`en_US.UTF-8` のロケールを生成し、ログインシェルを zsh に変更する。
 
 ### 追加される読み込み行
@@ -25,6 +25,7 @@ git clone git@github.com:AceBee007/dot_files.git ~/.dot_files && ~/.dot_files/in
 
 | マシン専用のファイル | 追加する行 |
 | --- | --- |
+| `~/.zshenv` | `source ~/.dot_files/zsh/env.zsh` |
 | `~/.zshrc` | `source ~/.dot_files/zsh/rc.zsh` |
 | `~/.vimrc` | `source ~/.dot_files/vim/vimrc` |
 | `~/.tmux.conf` | `source-file ~/.dot_files/tmux/tmux.conf` |
@@ -55,7 +56,22 @@ git clone git@github.com:AceBee007/dot_files.git ~/.dot_files && ~/.dot_files/in
 
 ## zsh の読み込み順
 
-`zsh/rc.zsh` が OS を判定し、次の名前のファイルを左から順に読み込みます。
+入口は 2 つあります。どちらの入口も、共通のファイルを読み込んでから OS 別のファイルを読み込みます。
+
+| 入口 | 読み込み元 | 適用されるシェル |
+| --- | --- | --- |
+| `zsh/env.zsh` | `~/.zshenv` | すべての zsh。スクリプトや `ssh ホスト コマンド` のような、対話でない zsh を含む |
+| `zsh/rc.zsh` | `~/.zshrc` | 対話シェル |
+
+### すべての zsh に適用する設定
+
+`zsh/env.zsh` が OS を判定し、`zsh/common/env.zsh` の次に `zsh/mac/env.zsh` または `zsh/ubuntu/env.zsh` を読み込みます。ロケールと PATH の基本的な設定は、ここに記載しています。
+
+`env.zsh` という名前のファイルには、短時間で終わり、何も表示しない設定だけを記載します。対話でない zsh も読み込むためです。時間のかかる処理はすべてのスクリプトを遅くし、表示があると `scp` や `rsync` の通信が失敗することがあります。
+
+### 対話シェルに適用する設定
+
+`zsh/rc.zsh` は、最初に `zsh/env.zsh` を読み込みます。ログインシェルでは、`~/.zshenv` の後に OS の起動ファイルが PATH を並べ替えるためです。続けて、次の名前のファイルを左から順に読み込みます。
 
 ```
 path → options → completion → prompt → aliases → functions → tools
@@ -71,7 +87,7 @@ path → options → completion → prompt → aliases → functions → tools
 git -C ~/.dot_files pull
 ```
 
-更新した設定は、次に開いたシェルから反映されます。`install.sh` の再実行が必要になるのは、`packages/` を変更した場合だけです。
+更新した設定は、次に開いたシェルから反映されます。`install.sh` の再実行が必要になるのは、`packages/` を変更した場合と、読み込み行が追加された場合です。
 
 ## 外部由来のファイル
 

@@ -1,8 +1,7 @@
 # -----------------------------
 # Lang
 # -----------------------------
-export LANG=en_US.UTF-8
-export LC_CTYPE=en_US.UTF-8
+# LANG と LC_CTYPE は common/env.zsh にある(対話でない zsh にも効かせるため)
 unset LC_ALL
 
 #export LESSCHARSET=utf-8
