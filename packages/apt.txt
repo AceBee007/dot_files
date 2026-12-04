@@ -1,0 +1,22 @@
+# 1 行に 1 パッケージ。# で始まる行は読まない
+
+# dot_files の設定が使うもの
+zsh
+git
+vim
+tmux
+fzf
+direnv
+# en_US.UTF-8 のロケールを作る locale-gen が入っている
+locales
+
+# 旧 personal_config の setup_ubuntu.sh で入れていたもの。要るものだけ # を外す
+# htop
+# wget
+# bat
+# nethogs
+# net-tools
+# build-essential
+# openssh-server
+# samba
+# exfat-fuse

@@ -1,0 +1,13 @@
+# dot_files の設定が使うもの
+brew "tmux"
+brew "fzf"
+brew "direnv"
+
+# 旧 personal_config の setup_mac.sh で入れていたもの。要るものだけ # を外す
+# brew "bat"
+# brew "lazydocker"
+# brew "tlrc"        # tldr の後継
+# brew "glances"
+# brew "htop"
+# brew "httpie"
+# cask "iterm2"
