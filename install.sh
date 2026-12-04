@@ -4,6 +4,7 @@
 #   2. packages/ のパッケージを入れる(入れられないときは警告して先へ進む)
 #   3. マシン専用のファイル(~/.zshrc など)の先頭に、読み込みの 1 行を足す
 #   4. Ubuntu だけ: ロケールを作り、ログインシェルを zsh にする
+#   5. このリポジトリのコミットに使う名前とメールアドレスを、このリポジトリだけに設定する
 set -euo pipefail
 
 DOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
@@ -99,6 +100,16 @@ if [ "$OS" = ubuntu ]; then
     { [ "$SUDO" != none ] && $SUDO chsh -s "$zsh_bin" "$user"; } ||
       warn "ログインシェルを変えられなかった。自分で chsh -s $zsh_bin を実行する"
   fi
+fi
+
+# --- 5. このリポジトリのコミットに使う名前とメールアドレス ---------------------
+# 公開リポジトリなので、コミットに ~/.gitconfig の [user] を使わない(本名や仕事用のアドレスのことがある)。
+# 名前は Brook、メールアドレスは最初のコミットと同じものにする(アドレスはこのファイルに書かない)
+if [ -e "$DOT/.git" ] && email=$(git -C "$DOT" log --max-parents=0 -1 --format=%ae 2>/dev/null) && [ -n "$email" ]; then
+  git -C "$DOT" config --local user.name Brook
+  git -C "$DOT" config --local user.email "$email"
+else
+  warn "このリポジトリの履歴を読めないので、コミットに使う名前とメールアドレスは設定していない"
 fi
 
 echo "完了。新しいシェルを開くと反映される"
