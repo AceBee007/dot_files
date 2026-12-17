@@ -35,12 +35,14 @@ add-zsh-hook chpwd chpwd_recent_dirs
 # 番号でない引数(../ など)は cd に渡す
 zstyle ':chpwd:*' recent-dirs-default true
 
-# ls after cd
-chpwd() {
-    if [[ $(pwd) != $HOME ]]; then;
-        ls -aF
-    fi
-}
+# ls after cd(人が開いた端末だけ)
+if [[ -n $DOT_TTY ]]; then
+  chpwd() {
+      if [[ $(pwd) != $HOME ]]; then;
+          ls -aF
+      fi
+  }
+fi
 
 # -----------------------------
 # Git

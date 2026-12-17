@@ -1,15 +1,14 @@
 # -----------------------------
 # Plugin
 # -----------------------------
+# プラグインは人が開いた端末だけで読む(どれも対話用。DOT_TTY は rc.zsh が決める)
 # zplugが無ければインストール
-if [[ ! -d ~/.zplug ]];then
+if [[ -n $DOT_TTY && ! -d ~/.zplug ]];then
   git clone https://github.com/zplug/zplug ~/.zplug
 fi
 
-if [[ -f ~/.zplug/init.zsh ]]; then
+if [[ -n $DOT_TTY && -f ~/.zplug/init.zsh ]]; then
   # zplugを有効化する
-  # Claude Code のシェルはプラグイン構成が違うので、キャッシュを分ける (共有すると互いに作り直して重複行ができる)
-  [[ -n $CLAUDECODE ]] && ZPLUG_CACHE_DIR=~/.zplug/cache-claude
   source ~/.zplug/init.zsh
 
   # プラグインList
@@ -17,10 +16,7 @@ if [[ -f ~/.zplug/init.zsh ]]; then
   zplug "zsh-users/zsh-completions"
   zplug "zsh-users/zsh-autosuggestions"
   zplug "zsh-users/zsh-syntax-highlighting", defer:2
-  # Claude Code のシェルでは enhancd を無効化 (対話用 cd 拡張のため不要。フックが壊れた状態で発火し awk / enhancd.log エラーが出る)
-  if [[ -z $CLAUDECODE ]]; then
-    zplug "b4b4r07/enhancd", use:init.sh
-  fi
+  zplug "b4b4r07/enhancd", use:init.sh
   #zplug "junegunn/fzf-bin", as:command, from:gh-r, file:fzf
 
   # インストールしていないプラグインをインストール

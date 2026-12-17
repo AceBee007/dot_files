@@ -57,8 +57,8 @@ setopt print_eight_bit
 # 終了ステータスが0以外の場合にステータスを表示する
 setopt print_exit_value
 
-# ファイル名の展開でディレクトリにマッチした場合 末尾に / を付加
-setopt mark_dirs
+# ファイル名の展開でディレクトリにマッチした場合 末尾に / を付加(人が開いた端末だけ。DOT_TTY は rc.zsh が決める)
+if [[ -n $DOT_TTY ]]; then setopt mark_dirs; fi
 
 # コマンドのスペルチェックをする
 setopt correct
@@ -66,8 +66,8 @@ setopt correct
 # コマンドライン全てのスペルチェックをする
 #setopt correct_all
 
-# 上書きリダイレクトの禁止
-setopt noclobber
+# 上書きリダイレクトの禁止(人が開いた端末だけ)
+if [[ -n $DOT_TTY ]]; then setopt noclobber; fi
 
 # パスの最後のスラッシュを削除しない
 setopt noautoremoveslash

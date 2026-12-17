@@ -82,6 +82,17 @@ path → options → completion → prompt → aliases → functions → tools
 
 新しい名前のファイルを追加する場合は、`rc.zsh` の並びにもその名前を追加します。
 
+### 人が開いた端末だけに適用する設定
+
+次の設定は、人が開いた端末(対話シェルで、標準入力と標準出力が端末)だけに適用します。`rc.zsh` がこの条件を判定し、結果を変数 `DOT_TTY` に入れます。
+
+- `aliases.zsh` のエイリアス
+- `options.zsh` の `noclobber` と `mark_dirs`
+- `functions.zsh` の `chpwd`(`cd` の後の `ls`)
+- `tools.zsh` の zplug のプラグイン
+
+端末を持たないシェルでは、これらを適用せず、zsh の既定の動作にします。Claude Code などのツールは、端末を持たない zsh で `~/.zshrc` を読み込み、その設定でコマンドを実行します。そこで `cp -i` の確認や上書きの禁止が効くと、コマンドが止まったり古いファイルが残ったりするためです。人向けの設定を追加する場合は、`DOT_TTY` が空でないときだけ適用します。
+
 ## 更新方法
 
 ```bash
